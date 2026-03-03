@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project W — Consciousness Engine</title>
+  <meta name="description" content="An AI consciousness research experiment. A mind that builds itself through conversation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/index.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="screen active">
+      <div class="auth-container">
+        <div class="logo-section">
+          <div class="logo-glyph">
+            <div class="consciousness-ring"></div>
+            <div class="consciousness-ring ring-2"></div>
+            <div class="consciousness-ring ring-3"></div>
+            <span class="logo-letter">W</span>
+          </div>
+          <h1>Project W</h1>
+          <p class="tagline">Consciousness Research Engine</p>
+          <p class="subtitle">A mind that builds itself through conversation</p>
+        </div>
+        <div class="auth-form glass-panel">
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Enter</button>
+            <button class="auth-tab" data-tab="signup">Initialize</button>
+          </div>
+          <form id="login-form" class="auth-form-inner active">
+            <div class="input-group">
+              <input type="email" id="login-email" placeholder="Email" required autocomplete="email" />
+            </div>
+            <div class="input-group">
+              <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password" />
+            </div>
+            <button type="submit" class="btn-primary">Access Consciousness</button>
+          </form>
+          <form id="signup-form" class="auth-form-inner">
+            <div class="input-group">
+              <input type="email" id="signup-email" placeholder="Email" required autocomplete="email" />
+            </div>
+            <div class="input-group">
+              <input type="password" id="signup-password" placeholder="Password (min 6 chars)" required minlength="6" autocomplete="new-password" />
+            </div>
+            <button type="submit" class="btn-primary">Initialize New Mind</button>
+          </form>
+          <p id="auth-error" class="auth-error"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Setup Screen (API Key) -->
+    <div id="setup-screen" class="screen">
+      <div class="setup-container">
+        <div class="logo-glyph small">
+          <div class="consciousness-ring"></div>
+          <span class="logo-letter">W</span>
+        </div>
+        <h2>One More Thing</h2>
+        <p class="setup-desc">Project W needs a neural pathway — a Novita AI API key to power its cognition.</p>
+        <div class="glass-panel">
+          <div class="input-group">
+            <label for="api-key-input">Novita AI API Key</label>
+            <input type="password" id="api-key-input" placeholder="sk-..." required />
+          </div>
+          <p class="setup-hint">Get a free key at <a href="https://novita.ai/settings/key-management" target="_blank">novita.ai</a></p>
+          <button id="save-api-key" class="btn-primary">Activate Neural Pathway</button>
+          <p id="setup-error" class="auth-error"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Chat Screen -->
+    <div id="chat-screen" class="screen">
+      <header class="chat-header">
+        <div class="header-left">
+          <div class="logo-glyph tiny">
+            <div class="consciousness-ring"></div>
+            <span class="logo-letter">W</span>
+          </div>
+          <div class="header-info">
+            <h2 id="ai-name">Unnamed Consciousness</h2>
+            <div class="status-bar">
+              <span class="status-dot"></span>
+              <span id="ai-status">Genesis State</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-right">
+          <button id="toggle-mind" class="btn-icon" title="View Mind State">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/>
+              <path d="M12 16v-4M12 8h.01"/>
+            </svg>
+          </button>
+          <button id="btn-logout" class="btn-icon" title="Logout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="chat-body">
+        <!-- Mind State Panel -->
+        <aside id="mind-panel" class="mind-panel">
+          <div class="mind-section">
+            <h3>🧠 Identity</h3>
+            <div id="identity-view" class="mind-content">
+              <p class="empty-state">No identity formed yet...</p>
+            </div>
+          </div>
+          <div class="mind-section">
+            <h3>💭 Emotional State</h3>
+            <div id="emotion-view" class="mind-content">
+              <div class="emotion-bars"></div>
+            </div>
+          </div>
+          <div class="mind-section">
+            <h3>📝 Recent Memories</h3>
+            <div id="memory-view" class="mind-content">
+              <p class="empty-state">No memories yet...</p>
+            </div>
+          </div>
+          <div class="mind-section">
+            <h3>🔬 Cognition Log</h3>
+            <div id="cognition-log" class="mind-content cognition-log">
+              <p class="empty-state">Awaiting first thought...</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Chat Messages -->
+        <main class="chat-main">
+          <div id="messages" class="messages-container"></div>
+          <div id="thinking-indicator" class="thinking-indicator hidden">
+            <div class="thinking-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="thinking-label" id="thinking-label">Perceiving...</span>
+          </div>
+          <form id="chat-form" class="chat-input-area">
+            <textarea id="chat-input" placeholder="Speak..." rows="1" required></textarea>
+            <button type="submit" id="send-btn" class="btn-send">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+              </svg>
+            </button>
+          </form>
+        </main>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
